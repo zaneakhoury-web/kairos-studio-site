@@ -1,0 +1,32 @@
+
+@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url(fonts/cinzel-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2')}
+:root{--bg:#171F44;--bg2:#1C2552;--ink:#F4F6FF;--dim:#9BA6D6;--accent:#74FFED;--accent2:#FE81D1;--line:rgba(116,255,237,.14);--glow:rgba(116,255,237,.30);
+--r-sm:6px;--r-md:12px;--r-lg:20px;--ease:cubic-bezier(.2,.8,.2,1);--base:240ms;
+--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+--display:'Cinzel',Georgia,serif;--sans:'Manrope',-apple-system,system-ui,'Segoe UI',sans-serif}
+*{box-sizing:border-box} html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),transparent 70%) no-repeat;color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px} a:hover{color:#fff} a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 var(--s5)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5) 0}
+.brand{display:flex;align-items:center;gap:var(--s3);color:var(--ink);text-decoration:none;font:600 15px var(--display);letter-spacing:.22em;text-transform:uppercase}
+.brand img{width:40px;height:40px;border-radius:10px}
+nav a{margin-left:var(--s5);color:var(--dim);text-decoration:none;font-weight:500;font-size:15px} nav a:hover,nav a[aria-current]{color:var(--ink)}
+.hero{padding:var(--s8) 0 var(--s7)} .eyebrow{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(34px,6vw,58px)/1.12 var(--display);letter-spacing:.02em;margin:var(--s3) 0 var(--s4)} h1 em{font-style:normal;color:var(--accent)}
+h2{font:600 22px/1.3 var(--display);letter-spacing:.04em;margin:var(--s7) 0 var(--s3)} h3{font:500 17px var(--sans);margin:var(--s5) 0 var(--s2);color:var(--ink)}
+p,li{color:#dfe4ff} .lead{font-size:20px;color:var(--ink);max-width:640px} .dim{color:var(--dim)}
+.cta{display:inline-block;margin-top:var(--s4);padding:14px 26px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;transition:transform var(--base) var(--ease),box-shadow var(--base)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--glow);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4);margin:var(--s5) 0}
+.card{border:1px solid var(--line);background:rgba(28,37,82,.55);border-radius:var(--r-lg);padding:var(--s5)} .card h3{margin-top:0;color:var(--accent)} .card p{margin:0;font-size:15.5px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:var(--s5) 0} .steps li{counter-increment:s;position:relative;padding:0 0 var(--s4) 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:600 14px var(--sans)}
+.doc{padding:var(--s6) 0 var(--s7)} .doc h1{font-size:clamp(30px,5vw,44px)} .doc h2{margin-top:var(--s6);font-size:19px} .doc ul{padding-left:22px} .doc li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:var(--s4) 0;font-size:15.5px} th,td{text-align:left;vertical-align:top;padding:12px 12px;border-bottom:1px solid var(--line)} th{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.note{border-left:3px solid var(--accent2);padding:var(--s2) var(--s4);background:rgba(254,129,209,.07);border-radius:0 var(--r-md) var(--r-md) 0;margin:var(--s4) 0}
+footer{border-top:1px solid var(--line);margin-top:var(--s7);padding:var(--s5) 0 var(--s7);color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between} footer a{color:var(--dim)}
+@media (max-width:640px){body{font-size:16px} nav a{margin-left:var(--s4)} .hero{padding:var(--s7) 0 var(--s6)} table,thead,tbody,tr,th,td{display:block} thead{display:none} td{border:0;padding:4px 0} tr{border-bottom:1px solid var(--line);padding:var(--s3) 0} td:first-child{font-weight:600;color:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
