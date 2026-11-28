@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecting TikTok | Kairos Studio</title><meta name="description" content="Returns the TikTok authorization to Kairos Studio."><meta name="theme-color" content="#171F44">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png"><link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<meta property="og:title" content="Connecting TikTok | Kairos Studio"><meta property="og:description" content="Returns the TikTok authorization to Kairos Studio."><meta property="og:image" content="../../assets/kairos-logo-1024.png">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="../../"><img src="../../assets/icon-180.png" alt="" width="40" height="40"><span>Kairos Studio</span></a>
+<nav aria-label="Main"><a href="../../">Home</a><a href="../../terms/">Terms</a><a href="../../privacy/">Privacy</a></nav></header>
+<main><section class="hero"><div class="eyebrow">TikTok connection</div><h1 id="t">Connecting&hellip;</h1>
+<p class="lead" id="m">Hold on a moment.</p>
+<div id="manual" hidden><p>Jarvis could not be reached from this browser. Copy this one-time code and give it to Jarvis (it only works for a few minutes, and only with the matching request that Jarvis started):</p>
+<p><code id="code" style="word-break:break-all;display:block;padding:12px;border:1px solid var(--line);border-radius:12px"></code></p>
+<button class="cta" id="copy" type="button">Copy the code</button></div>
+<p class="dim">This page only passes the code back to the Kairos Studio software on the owner's own computer. It stores nothing, sends nothing to any other server, and removes the code from the address bar as soon as it loads.</p></section>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), code = q.get("code"), state = q.get("state"), err = q.get("error");
+  history.replaceState(null, "", location.pathname);                                   /* the code never stays in the address bar or the history */
+  var t = document.getElementById("t"), m = document.getElementById("m");
+  if (err || !code) { t.textContent = "Not connected"; m.textContent = err === "access_denied" ? "You chose not to allow access, so nothing was connected." : "TikTok did not send a code. Please start again from Jarvis."; return; }
+  var local = "http://127.0.0.1:8792/tiktok/callback?code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state || "");
+  function manual() { t.textContent = "One more step"; m.textContent = "Jarvis is not listening on this device."; document.getElementById("code").textContent = code; document.getElementById("manual").hidden = false;
+    document.getElementById("copy").onclick = function () { navigator.clipboard.writeText(code).then(function () { document.getElementById("copy").textContent = "Copied"; }); }; }
+  var done = false, timer = setTimeout(function () { if (!done) { done = true; manual(); } }, 2500);
+  fetch("http://127.0.0.1:8792/ping", { mode: "no-cors" }).then(function () { if (done) return; done = true; clearTimeout(timer); t.textContent = "Sending to Jarvis…"; location.replace(local); }).catch(function () { if (!done) { done = true; clearTimeout(timer); manual(); } });
+})();
+</script></main>
+<footer><span>&copy; 2026 Kairos Studio · Oxford, Mississippi</span><span><a href="../../terms/">Terms of Service</a> · <a href="../../privacy/">Privacy Policy</a> · <a href="mailto:zane.kairosstudiohq@gmail.com">zane.kairosstudiohq@gmail.com</a></span></footer>
+</div></body></html>
